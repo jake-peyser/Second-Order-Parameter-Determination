@@ -21,9 +21,9 @@ dt = 0.001;                                     % Time step (s)
 t_end = 2000;                                   % Total simulation time (s)
 omega_end = 8.0;                                % Max frequency used for analysis (rad/s)
 
-%% Low-Pass Filter for the FRF: G(s) = wc/(s + wc)
-lpf_on = false;                                 % true = filter on, false = off
-wc = 1;                                         % Cutoff frequency (rad/s)
+%% FRF Smoothing: fade out the end of the record before the FFT
+taper_on   = true;                              % true = taper on, false = off
+taper_frac = 0.25;                              % Fraction of t_end that is faded out
 
 %% Plot Limits (display only)
 t_PLOT = 20;                                    % Max time on time plots (s), <= t_end
@@ -67,8 +67,16 @@ end
 
 %% FFT & FRF H(omega) = F{xddot} / F{f}
 nfft  = 2^nextpow2(8 * N);
-A_fft = fft(a, nfft);
-F_fft = fft(u, nfft);
+win = ones(N, 1);
+if taper_on
+    % Half-cosine fade from 1 to 0. Cutting the ongoing disturbance off abruptly
+    % leaves ripple across the whole FRF; fading it out removes that ripple.
+    % The response to f must have died out before the fade starts.
+    n_tap = round(taper_frac*N);
+    win(end-n_tap+1:end) = 0.5*(1 + cos(pi*(0:n_tap-1)'/(n_tap-1)));
+end
+A_fft = fft(a .* win, nfft);
+F_fft = fft(u .* win, nfft);
 H_all = A_fft ./ F_fft;
 
 omega_all = (0:nfft-1)' * (2*pi / (nfft*dt));
@@ -77,11 +85,6 @@ w = omega_all(pos_idx);
 H = H_all(pos_idx);
 
 H_phase = mod(angle(H), 2*pi);
-if lpf_on
-    G = 1 ./ (1 + 1i*w/wc);               % First-order low-pass
-    H = H .* G;
-    H_phase = H_phase + angle(G);         % Add filter lag without re-wrapping
-end
 H_mag = abs(H);
 
 S = gradient(log(H_mag), log(w));
@@ -292,13 +295,12 @@ title(ax_mag, 'Bode Frequency Response: $H(\omega) = \mathcal{F}\{\ddot{x}\}/\ma
 ax_ph = nexttile(tl, 2);
 plot(ax_ph, w, H_phase, 'Color', c_blue, 'LineWidth', 2.0);
 xlim(ax_ph, [0, omega_BODE]);
-k_lo = min(0, floor(min(H_phase(bode_mask)) / (pi/4)));  % Bottom tick, in multiples of pi/4
 k_hi = max(4, ceil(max(H_phase(bode_mask)) / (pi/4)));   % Top tick, in multiples of pi/4
-ylim(ax_ph, [k_lo*pi/4 - 0.1, k_hi*pi/4 + 0.15]);
-yticks(ax_ph, (k_lo:k_hi) * pi/4);
-ph_lbl = {'$-\pi/2$', '$-\pi/4$', '$0$', '$\pi/4$', '$\pi/2$', '$3\pi/4$', '$\pi$', ...
+ylim(ax_ph, [-0.1, k_hi*pi/4 + 0.15]);
+yticks(ax_ph, (0:k_hi) * pi/4);
+ph_lbl = {'$0$', '$\pi/4$', '$\pi/2$', '$3\pi/4$', '$\pi$', ...
     '$5\pi/4$', '$3\pi/2$', '$7\pi/4$', '$2\pi$'};
-yticklabels(ax_ph, ph_lbl((k_lo:k_hi) + 3));              % Index 3 is the zero label
+yticklabels(ax_ph, ph_lbl(1:k_hi+1));
 grid(ax_ph, 'on');
 box(ax_ph, 'off');
 ax_ph.GridColor = grid_c;
