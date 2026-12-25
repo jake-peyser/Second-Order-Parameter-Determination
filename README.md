@@ -28,6 +28,7 @@ Even in the presence of high-frequency disturbance $D(t)$—which effectively ac
 <p align="center">
   <img width="1078" height="263" alt="Time Response Plot" src="https://github.com/user-attachments/assets/fbe330c5-6f2d-4151-a607-bd5c685a1a33" />
   <br>
+  <img width="1084" height="281" alt="image" src="https://github.com/user-attachments/assets/c20a5727-c145-4b6a-b71d-26e1b7decdc9" />
   <img width="1079" height="264" alt="FRF Plot" src="https://github.com/user-attachments/assets/80dbad8f-e0ad-496b-9f67-34c64b54613e" />
 </p>
 <img width="1078" height="269" alt="image" src="https://github.com/user-attachments/assets/3430fed3-f66c-4e7a-997b-9e2523f77d47" />
