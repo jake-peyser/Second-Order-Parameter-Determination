@@ -30,6 +30,7 @@ Even in the presence of high-frequency disturbance $D(t)$—which effectively ac
   <br>
   <img width="1079" height="264" alt="FRF Plot" src="https://github.com/user-attachments/assets/80dbad8f-e0ad-496b-9f67-34c64b54613e" />
 </p>
+<img width="1078" height="269" alt="image" src="https://github.com/user-attachments/assets/3430fed3-f66c-4e7a-997b-9e2523f77d47" />
 
 By analyzing key features of the FRF resonant peak—such as the peak itself $(\omega_{\max}, M)$, the half-power frequencies $(\omega_{1,2}, M/\sqrt{2})$, phase slope, and off-resonance points—the damping ratio and natural frequency can be accurately estimated with minimal uncertainty:
 
