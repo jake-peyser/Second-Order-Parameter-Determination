@@ -22,8 +22,8 @@ t_end = 2000;                                   % Total simulation time (s)
 omega_end = 8.0;                                % Max frequency used for analysis (rad/s)
 
 %% FRF Smoothing: fade out the end of the record before the FFT
-taper_on   = true;                              % true = taper on, false = off
-taper_frac = 0.25;                              % Fraction of t_end that is faded out
+taper_on = true;                                % true = taper on, false = off
+taper_frac = 0.01;                              % Fraction of t_end that is faded out
 
 %% Plot Limits (display only)
 t_PLOT = 20;                                    % Max time on time plots (s), <= t_end
