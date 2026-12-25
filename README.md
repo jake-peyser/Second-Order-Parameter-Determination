@@ -29,11 +29,9 @@ Even in the presence of high-frequency disturbance $D(t)$—which effectively ac
   <img width="1078" height="263" alt="Time Response Plot" src="https://github.com/user-attachments/assets/fbe330c5-6f2d-4151-a607-bd5c685a1a33" />
   <br>
   <img width="1084" height="281" alt="image" src="https://github.com/user-attachments/assets/c20a5727-c145-4b6a-b71d-26e1b7decdc9" />
-  <img width="1079" height="264" alt="FRF Plot" src="https://github.com/user-attachments/assets/80dbad8f-e0ad-496b-9f67-34c64b54613e" />
+<img width="1079" height="316" alt="image" src="https://github.com/user-attachments/assets/4a7e4bfd-7a5d-48bf-8628-3f2f17bc5c35" />
 </p>
-<img width="1078" height="269" alt="image" src="https://github.com/user-attachments/assets/3430fed3-f66c-4e7a-997b-9e2523f77d47" />
-
-Notice how the FRF fluctuates wildly at low frequencies. Because the input signal has very little energy near ω → 0, background noise and disturbances dominate the FRF H(ω). As a result, low-frequency inputs appear to excite the system erratically, though this is purely a mathematical artifact of the estimation.
+<img width="1079" height="318" alt="image" src="https://github.com/user-attachments/assets/e215914f-0599-468f-884e-0fb2fe96b523" />
 
 By analyzing key features of the FRF resonant peak—such as the peak itself $(\omega_{\max}, M)$, the half-power frequencies $(\omega_{1,2}, M/\sqrt{2})$, phase slope, and off-resonance points—the damping ratio and natural frequency can be accurately estimated with minimal uncertainty:
 
