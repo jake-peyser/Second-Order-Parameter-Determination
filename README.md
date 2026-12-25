@@ -42,7 +42,7 @@ By analyzing key features of the FRF resonant peak—such as the peak itself $(\
 
 ## Results & Comparison
 
-For this example, the simulation parameters are $\Delta\omega = 0.000375\text{ rad/s}$ with $n_{\text{FFT}} = 16,777,216$.
+For this example, the simulation parameters are $d\omega = 0.000375\text{ rad/s}$ with $n_{\text{FFT}} = 16,777,216$.
 
 ### Parameter Estimation Summary
 
