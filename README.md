@@ -2,7 +2,7 @@
 
 This repository investigates improved methodologies for determining the characteristic damping ratio ($\zeta$) and natural frequency ($\omega_n$) of a forced second-order system. 
 
-Building upon previous work (see [`Base-Excitation---Damping-Ratio-Determination`]([../Base-Excitation---Damping-Ratio-Determination](https://github.com/jake-peyser/Base-Excitation---Damping-Ratio-Determination))), this procedure analyzes the Frequency Response Function (FRF) of the system to estimate its modal properties. See the attached documentation for further mathematical details.
+Building upon previous work (see [`Base-Excitation---Damping-Ratio-Determination`](https://github.com/jake-peyser/Base-Excitation---Damping-Ratio-Determination)), this procedure analyzes the Frequency Response Function (FRF) of the system to estimate its modal properties. See the attached documentation for further mathematical details.
 
 ---
 
