@@ -22,8 +22,8 @@ t_end = 2000;                                   % Total simulation time (s)
 omega_end = 8.0;                                % Max frequency used for analysis (rad/s)
 
 %% Low-Pass Filter for the FRF: G(s) = wc/(s + wc)
-lpf_on = true;                                  % true = filter on, false = off
-wc = 10;                                        % Cutoff frequency (rad/s)
+lpf_on = false;                                 % true = filter on, false = off
+wc = 1;                                         % Cutoff frequency (rad/s)
 
 %% Plot Limits (display only)
 t_PLOT = 20;                                    % Max time on time plots (s), <= t_end
@@ -197,12 +197,12 @@ fprintf('Peak Magnitude                 |  %14.6f   |  %10.6f\n', wn_pm,   zeta_
 fprintf('Classical Half-Power           |  %14.6f   |  %10.6f\n', wn_hp,   zeta_hp);
 fprintf('Three-Point Half-Power         |  %14.6f   |  %10.6f\n', wn_3p,   zeta_3p);
 fprintf('Two-Point Half-Power           |  %14.6f   |  %10.6f\n', wn_2p,   zeta_2p);
-fprintf('Quality Factor (w/ Phase wn)   |  %14.6f   |  %10.6f\n', wn_ph,   zeta_qf);
+fprintf('Quality Factor (w/ Phase ωn)   |  %14.6f   |  %10.6f\n', wn_ph,   zeta_qf);
 fprintf('Phase                          |  %14.6f   |  %10.6f\n', wn_ph,   zeta_ph);
 fprintf('Unit Slope                     |  %14.6f   |  %10.6f\n', wn_us,   zeta_us);
 fprintf('Low-Frequency Curvature        |  %14.6f   |      N/A\n', wn_curv);
-fprintf('Distinct-Frequency (wa, wb)    |  %14.6f   |  %10.6f\n', wn_df,   zeta_df);
-fprintf('Single-Frequency (wa)          |  %14.6f   |  %10.6f\n', wn_sf,   zeta_sf);
+fprintf('Distinct-Frequency (ωa, ωb)    |  %14.6f   |  %10.6f\n', wn_df,   zeta_df);
+fprintf('Single-Frequency (ωa)          |  %14.6f   |  %10.6f\n', wn_sf,   zeta_sf);
 fprintf('------------------------------------------------------------------------------------\n');
 %% Print Intermediate Quantities
 rows = {                                        % {quantity, value, unit, used by}
